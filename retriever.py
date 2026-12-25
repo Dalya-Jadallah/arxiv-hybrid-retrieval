@@ -80,7 +80,6 @@ class Retriever:
                 fixed.append(c if c else t)
 
         clean = " ".join(fixed)
-        # append phrase tokens so BM25/dense see them too
         phrase_tokens = " ".join(p for p in phrases)
         search_text = (clean + " " + phrase_tokens).strip()
 
@@ -144,7 +143,6 @@ class Retriever:
         text = self.docs[doc_id]["text"]
         if len(text) <= length:
             return text
-        # try to center snippet around first matching query term
         low = text.lower()
         pos = -1
         for t in query_terms:
