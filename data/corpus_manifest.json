@@ -9,22 +9,22 @@
     "machine_translation": {
       "query": "cat:cs.CL AND abs:machine AND abs:translation",
       "collected": 120,
-      "retrieved_at": "2026-11-07T14:58:14.397323Z"
+      "retrieved_at": "2026-12-25T15:34:54.673998Z"
     },
     "question_answering": {
       "query": "cat:cs.CL AND abs:question AND abs:answering",
       "collected": 120,
-      "retrieved_at": "2026-11-07T14:58:20.580299Z"
+      "retrieved_at": "2026-12-25T15:35:02.596297Z"
     },
     "summarization": {
       "query": "cat:cs.CL AND abs:summarization",
       "collected": 120,
-      "retrieved_at": "2026-11-07T14:58:27.301976Z"
+      "retrieved_at": "2026-12-25T15:35:10.028066Z"
     },
     "dialogue_systems": {
       "query": "cat:cs.CL AND abs:dialogue",
       "collected": 120,
-      "retrieved_at": "2026-11-07T14:58:33.484381Z"
+      "retrieved_at": "2026-12-25T15:35:17.429483Z"
     }
   },
   "total_papers": 480
