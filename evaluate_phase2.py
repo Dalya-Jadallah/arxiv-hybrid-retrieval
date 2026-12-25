@@ -3,6 +3,11 @@ Evaluate Phase 1 fusion vs Learned Ranker on the 20 queries.
 Metrics: Precision@10, Recall, MAP, nDCG@10 (per query + aggregate).
 Identifies >=2 helped and >=2 hurt cases and generates report/phase2_report.pdf.
 """
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 import json
 import math
 import numpy as np
@@ -58,7 +63,10 @@ def main():
         qdata = json.load(f)
 
     ret_p1 = Retriever.load("data")
-    ret_ltr = RetrieverLTR.load("data")
+    import joblib, lightgbm as lgb
+    _log = joblib.load("data/ltr_models/logistic_pipeline.joblib")
+    _lgb = lgb.Booster(model_file="data/ltr_models/lambdamart.txt")
+    ret_ltr = RetrieverLTR(ret_p1, _log, _lgb)
 
     rows = []
     for qentry in qdata["queries"]:
